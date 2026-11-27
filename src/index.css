@@ -2,8 +2,8 @@
 
 :root {
   font-family: 'DM Sans', sans-serif;
-  color: #24212b;
-  background: #fbfaf8;
+  color: #063b56;
+  background: #fff;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -11,10 +11,13 @@
   font-optical-sizing: auto;
   font-weight: 400;
 
-  --ink: #24212b;
-  --muted: #77727f;
-  --purple: #7040c6;
-  --line: #e8e4e9;
+  --navy: #063b56;
+  --red: #ed1c2e;
+  --green: #38a66a;
+  --ink: var(--navy);
+  --muted: #647985;
+  --line: #e2e9ec;
+  --surface: #fff;
   --display: 'Manrope', 'DM Sans', sans-serif;
 }
 
@@ -46,6 +49,6 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--purple);
+  outline: 2px solid var(--green);
   outline-offset: 3px;
 }

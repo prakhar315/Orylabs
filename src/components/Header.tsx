@@ -1,29 +1,43 @@
 
-import { ArrowUpRight } from 'lucide-react'
-import logo from '../assets/logo.jpeg'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { NavLink } from 'react-router-dom'
+import { useState } from 'react'
+import logo from '../assets/logo.png'
 import './Header.css'
 
 function Header() {
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  const closeMenu = () => setMenuOpen(false)
+
   return (
     <header className="site-header">
-      {/* Logo */}
-      <a className="wordmark" href="#home" aria-label="Home">
-        <img src={logo} alt="Logo" className="header-logo" />
-      </a>
+      <NavLink className="wordmark" to="/" aria-label="Home">
+        <img src={logo} alt="Ory PathLabs" className="header-logo" />
+      </NavLink>
 
-      {/* Navigation */}
-      <nav className="main-nav" aria-label="Main navigation">
-        <a href="">1</a>
-        <a href="">2</a>
-        <a href="">3</a>
-        <a href="">4</a>
-        <a href="">5</a>
-      </nav>
+      <div id="site-navigation" className={`header-menu${menuOpen ? ' is-open' : ''}`}>
+        <nav className="main-nav" aria-label="Main navigation">
+          <NavLink to="/" onClick={closeMenu}>Home</NavLink>
+          <NavLink to="/tests-packages" onClick={closeMenu}>Tests &amp; Packages</NavLink>
+          <NavLink to="/our-journey" onClick={closeMenu}>Our Journey</NavLink>
+        </nav>
 
-      {/* CTA */}
-      <a className="header-cta" href="#contact">
-        Let's talk <ArrowUpRight size={16} aria-hidden="true" />
-      </a>
+        <NavLink className="header-cta" to="/contact" onClick={closeMenu}>
+          Contact Us <ArrowUpRight size={16} aria-hidden="true" />
+        </NavLink>
+      </div>
+
+      <button
+        className="menu-toggle"
+        type="button"
+        aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+        aria-expanded={menuOpen}
+        aria-controls="site-navigation"
+        onClick={() => setMenuOpen(!menuOpen)}
+      >
+        {menuOpen ? <X size={23} aria-hidden="true" /> : <Menu size={23} aria-hidden="true" />}
+      </button>
     </header>
   )
 }
