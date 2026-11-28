@@ -1,4 +1,6 @@
-import logo from '../assets/logo.jpeg'
+import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import logo from '../assets/logo.png'
 import './Footer.css'
 
 function Footer() {
@@ -6,46 +8,65 @@ function Footer() {
     <footer className="site-footer" id="contact">
       <div className="footer-main">
         <div className="footer-brand">
-          <a href="#home" aria-label="OryLabs home">
-            <img src={logo} alt="OryLabs" />
-          </a>
-          <p>Ideas into impact. Built together.</p>
+          <Link to="/" aria-label="Ory Path Labs home">
+            <img src={logo} alt="Ory Path Labs" />
+          </Link>
+          <p>
+            <span>Every Sample. Every Step.</span>
+            <span>Connected by Care.</span>
+          </p>
         </div>
 
-        <nav className="footer-group" aria-label="Studio links">
-          <h2>Studio</h2>
-          <ul>
-            <li><a href="#about">About us</a></li>
-            <li><a href="#about">Our approach</a></li>
-            <li><a href="#work">What we do</a></li>
-            <li><a href="#contact">Start a project</a></li>
-          </ul>
-        </nav>
+        <div className="footer-details">
+          <section className="footer-section" aria-labelledby="footer-location">
+            <h2 id="footer-location">Location</h2>
+            <div className="footer-detail">
+              <MapPin size={17} aria-hidden="true" />
+              <address>
+                Bhawani Complex Shop No.17 Near BJP Office Civil line Road
+                Akbarpur Ambedkar Nagar
+              </address>
+            </div>
+            <a
+              className="footer-directions"
+              href="https://maps.app.goo.gl/kDH2ZmSHquPaw6aD7"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Get Directions <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+          </section>
 
-        <nav className="footer-group" aria-label="Services">
-          <h2>Services</h2>
-          <ul>
-            <li><a href="#work">Brand strategy</a></li>
-            <li><a href="#work">Visual identity</a></li>
-            <li><a href="#work">Digital experiences</a></li>
-            <li><a href="#work">Product development</a></li>
-          </ul>
-        </nav>
+          <section className="footer-section" aria-labelledby="footer-contact">
+            <h2 id="footer-contact">Contact</h2>
+            <ul className="footer-contact-list">
+              <li>
+                <Phone size={16} aria-hidden="true" />
+                <a href="tel:9120369064">9120369064</a>
+              </li>
+              <li>
+                <Mail size={16} aria-hidden="true" />
+                <a href="mailto:orypathlabspvtltd@gmail.com">
+                  orypathlabspvtltd@gmail.com
+                </a>
+              </li>
+            </ul>
+          </section>
 
-        <div className="footer-group">
-          <h2>Get in touch</h2>
-          <ul>
-            <li><a href="mailto:hello@orylabs.com">hello@orylabs.com</a></li>
-            <li>Independent digital studio</li>
-            <li>Working worldwide</li>
-            <li>Open for new projects</li>
-          </ul>
+          <nav className="footer-section" aria-labelledby="footer-links">
+            <h2 id="footer-links">Quick Links</h2>
+            <ul className="footer-quick-links">
+              <li><Link to="/">Home</Link></li>
+              <li><Link to="/tests-packages">Tests &amp; Packages</Link></li>
+              <li><Link to="/our-journey">Our Journey</Link></li>
+              <li><Link to="/contact">Contact Us</Link></li>
+            </ul>
+          </nav>
         </div>
       </div>
 
       <div className="footer-bottom">
-        <span>&copy; {new Date().getFullYear()} OryLabs</span>
-        <a href="#home">Back to top</a>
+        <span>&copy; 2026 Ory Path Labs. All rights reserved.</span>
       </div>
     </footer>
   )
