@@ -58,7 +58,6 @@ function Footer() {
             <ul className="footer-quick-links">
               <li><Link to="/">Home</Link></li>
               <li><Link to="/tests-packages">Tests &amp; Packages</Link></li>
-              <li><Link to="/our-journey">Our Journey</Link></li>
               <li><Link to="/contact">Contact Us</Link></li>
             </ul>
           </nav>

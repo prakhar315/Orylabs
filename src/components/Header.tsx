@@ -20,7 +20,6 @@ function Header() {
         <nav className="main-nav" aria-label="Main navigation">
           <NavLink to="/" onClick={closeMenu}>Home</NavLink>
           <NavLink to="/tests-packages" onClick={closeMenu}>Tests &amp; Packages</NavLink>
-          <NavLink to="/our-journey" onClick={closeMenu}>Our Journey</NavLink>
         </nav>
 
         <NavLink className="header-cta" to="/contact" onClick={closeMenu}>
