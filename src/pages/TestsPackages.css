@@ -1613,6 +1613,48 @@
   }
 }
 
+.tests-introduction,
+.individual-tests {
+  background: var(--soft-blue);
+}
+
+.premium-membership {
+  background: linear-gradient(135deg, #102b46 0%, #163c5a 100%) !important;
+}
+
+.health-packages {
+  background: #fff;
+}
+
+.wellness-card,
+.fever-card,
+.individual-test-card {
+  border: 1px solid rgba(6, 59, 86, 0.08);
+  border-radius: 18px;
+  box-shadow: 0 16px 38px rgba(16, 43, 70, 0.07);
+}
+
+.wellness-card:nth-child(odd),
+.individual-test-card:nth-child(odd) {
+  background: linear-gradient(145deg, #fff 70%, var(--soft-blue));
+}
+
+.wellness-card:nth-child(even),
+.individual-test-card:nth-child(even) {
+  background: linear-gradient(145deg, #fff 70%, var(--soft-purple));
+}
+
+.test-filter-chips button.is-active {
+  background: var(--green) !important;
+  border-color: var(--green) !important;
+}
+
+.package-book-button,
+.membership-button,
+.no-test-results button {
+  border-radius: 8px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .individual-tests-inner,
   .individual-test-card,

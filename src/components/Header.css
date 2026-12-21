@@ -1,6 +1,7 @@
 
 .site-header {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 5;
   display: flex;
   min-height: 96px;
@@ -156,6 +157,55 @@
   .header-cta {
     justify-content: center;
     min-height: 44px;
+  }
+}
+
+.site-header.is-scrolled {
+  min-height: 76px;
+  padding: 0 18px;
+  color: #fff;
+  background: rgba(6, 48, 73, 0.88);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 32px rgba(6, 59, 86, 0.16);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: min-height 220ms ease, background 220ms ease, box-shadow 220ms ease;
+}
+
+.site-header.is-scrolled .main-nav a,
+.site-header.is-scrolled .header-cta {
+  color: #fff;
+}
+
+.site-header.is-scrolled .header-cta {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.site-header.is-scrolled .header-cta svg {
+  color: #79d0a3;
+}
+
+.site-header.is-scrolled .menu-toggle {
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.site-header.is-scrolled.is-hero-header {
+  position: fixed;
+  right: 0;
+  left: 0;
+  width: 100%;
+  padding-right: max(56px, calc((100% - 1280px) / 2));
+  padding-left: max(56px, calc((100% - 1280px) / 2));
+}
+
+@media (max-width: 760px) {
+  .site-header.is-scrolled {
+    width: 100%;
+    padding-right: 18px;
+    padding-left: 18px;
   }
 }
 

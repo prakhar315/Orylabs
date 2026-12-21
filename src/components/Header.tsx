@@ -1,17 +1,27 @@
 
 import { ArrowUpRight, Menu, X } from 'lucide-react'
-import { NavLink } from 'react-router-dom'
-import { useState } from 'react'
+import { Link, NavLink } from 'react-router-dom'
+import { useEffect, useState } from 'react'
 import logo from '../assets/logo.png'
 import './Header.css'
 
-function Header() {
+function Header({ overHero = false }: { overHero?: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [isScrolled, setIsScrolled] = useState(false)
+
+  useEffect(() => {
+    const updateHeader = () => setIsScrolled(window.scrollY > 24)
+    updateHeader()
+    window.addEventListener('scroll', updateHeader, { passive: true })
+    return () => window.removeEventListener('scroll', updateHeader)
+  }, [])
 
   const closeMenu = () => setMenuOpen(false)
 
   return (
-    <header className="site-header">
+    <header
+      className={`site-header${isScrolled ? ' is-scrolled' : ''}${overHero ? ' is-hero-header' : ''}`}
+    >
       <NavLink className="wordmark" to="/" aria-label="Home">
         <img src={logo} alt="Ory PathLabs" className="header-logo" />
       </NavLink>
@@ -20,6 +30,7 @@ function Header() {
         <nav className="main-nav" aria-label="Main navigation">
           <NavLink to="/" onClick={closeMenu}>Home</NavLink>
           <NavLink to="/tests-packages" onClick={closeMenu}>Tests &amp; Packages</NavLink>
+          <Link to="/#our-locations" onClick={closeMenu}>Our Locations</Link>
         </nav>
 
         <NavLink className="header-cta" to="/contact" onClick={closeMenu}>
@@ -42,4 +53,3 @@ function Header() {
 }
 
 export default Header
-

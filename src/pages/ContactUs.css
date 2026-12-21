@@ -451,6 +451,42 @@
   }
 }
 
+.contact-hero {
+  background: linear-gradient(135deg, #edf7fc 0%, #f7f2fb 100%);
+  width: 100%;
+  max-width: none;
+  padding-right: max(56px, calc((100% - 1280px) / 2));
+  padding-left: max(56px, calc((100% - 1280px) / 2));
+}
+
+.contact-details {
+  border-radius: 20px;
+}
+
+.contact-location .contact-map {
+  border-radius: 16px;
+  box-shadow: 0 16px 38px rgba(16, 43, 70, 0.08);
+}
+
+.contact-experience {
+  background: linear-gradient(135deg, #102b46 0%, #163c5a 100%);
+  color: #fff;
+}
+
+.contact-experience h2,
+.contact-experience .contact-tagline {
+  color: #fff;
+}
+
+.contact-experience p {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.contact-directions {
+  min-height: 44px;
+  align-items: center;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .contact-reveal {
     opacity: 1;

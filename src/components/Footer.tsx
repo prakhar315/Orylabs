@@ -53,11 +53,21 @@ function Footer() {
             </ul>
           </section>
 
+          <nav className="footer-section" aria-labelledby="footer-services">
+            <h2 id="footer-services">Services</h2>
+            <ul className="footer-quick-links">
+              <li><Link to="/tests-packages#individual-tests-title">Individual Tests</Link></li>
+              <li><Link to="/tests-packages#health-packages">Health Packages</Link></li>
+              <li><Link to="/tests-packages#premium-membership">Premium Membership</Link></li>
+            </ul>
+          </nav>
+
           <nav className="footer-section" aria-labelledby="footer-links">
             <h2 id="footer-links">Quick Links</h2>
             <ul className="footer-quick-links">
               <li><Link to="/">Home</Link></li>
               <li><Link to="/tests-packages">Tests &amp; Packages</Link></li>
+              <li><Link to="/#our-locations">Our Locations</Link></li>
               <li><Link to="/contact">Contact Us</Link></li>
             </ul>
           </nav>
@@ -67,6 +77,16 @@ function Footer() {
       <div className="footer-bottom">
         <span>&copy; 2026 Ory Path Labs. All rights reserved.</span>
       </div>
+      <nav className="mobile-action-bar" aria-label="Quick actions">
+        <a href="tel:9120369064">
+          <Phone size={17} aria-hidden="true" />
+          Call
+        </a>
+        <Link to="/#our-locations">
+          <MapPin size={17} aria-hidden="true" />
+          Find a Lab
+        </Link>
+      </nav>
     </footer>
   )
 }

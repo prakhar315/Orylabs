@@ -28,11 +28,29 @@ The application provides a simple public-facing experience for patients and visi
 
 The app is fully client-side and does not currently require a database or API server.
 
+## Updating Locations and Visual Assets
+
+The supplied map pins used by the home-page directory are maintained in
+[`src/data/locations.ts`](./src/data/locations.ts). For each location, keep the
+original directions URL and update its name, coordinates, map query, address
+and phone only when those details have been verified. Set `verification` to
+`confirmed` only after confirming the location belongs to Ory Path Labs.
+Operating hours and contact numbers are intentionally omitted when they are
+not verified. Do not display a branch total until the locations have been
+independently checked for duplicates.
+
+Existing visual assets are kept in `src/assets/`. The home introduction uses
+`our-purpose-optimized.jpg`; the membership slide uses
+`membership-hero-optimized.jpg`. Replace these
+with appropriately licensed, compressed assets, preserve accurate alternative
+text, and do not present illustrative artwork as an actual laboratory or staff
+photograph. The former hero video is no longer requested by the application.
+
 ## Pages
 
 | Route | Page | Purpose |
 | --- | --- | --- |
-| `/` | Home | Lab introduction, benefits, wellness previews and FAQs |
+| `/` | Home | Lab introduction, benefits, wellness previews, FAQs and location directory |
 | `/tests-packages` | Tests & Packages | Searchable tests and wellness package details |
 | `/contact` | Contact Us | Address, map, WhatsApp, calling and email details |
 

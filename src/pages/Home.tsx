@@ -1,11 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, Minus, Plus, Stethoscope, UsersRound } from 'lucide-react'
-import { Link } from 'react-router-dom'
-import heroBanner from '../assets/hero banner.png'
-import heroVideo from '../assets/hero video.mp4'
-import purposeBanner from '../assets/our purpose.png'
+import {
+  ArrowLeft,
+  ArrowRight,
+  MapPin,
+  Minus,
+  Pause,
+  Play,
+  Plus,
+  Stethoscope,
+  UsersRound,
+} from 'lucide-react'
+import { Link, useLocation } from 'react-router-dom'
+import heroBanner from '../assets/membership-hero-optimized.jpg'
+import purposeBanner from '../assets/our-purpose-optimized.jpg'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
+import LocationDirectory from '../components/LocationDirectory'
 import './Home.css'
 
 const trustStatistics = [
@@ -530,10 +540,70 @@ function FinalCallToAction() {
   )
 }
 
+function LocationPreview() {
+  return (
+    <aside className="location-preview" aria-label="Find a laboratory">
+      <div className="location-preview-icon" aria-hidden="true">
+        <MapPin size={22} />
+      </div>
+      <div className="location-preview-copy">
+        <p>Looking for a nearby lab?</p>
+        <span>Explore supplied map pins and plan your visit.</span>
+      </div>
+      <Link to="/#our-locations">
+        Find a Lab
+        <ArrowRight size={17} aria-hidden="true" />
+      </Link>
+    </aside>
+  )
+}
+
 function Home() {
-  const [videoComplete, setVideoComplete] = useState(false)
-  const [purposeVisible, setPurposeVisible] = useState(false)
+  const [activeSlide, setActiveSlide] = useState(0)
+  const [autoPlayPaused, setAutoPlayPaused] = useState(() => {
+    return (
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    )
+  })
+  const [isInteracting, setIsInteracting] = useState(false)
+  const [purposeVisible, setPurposeVisible] = useState(() => {
+    return (
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    )
+  })
   const purposeRef = useRef<HTMLElement>(null)
+  const touchStartX = useRef<number | null>(null)
+  const location = useLocation()
+
+  useEffect(() => {
+    if (autoPlayPaused || isInteracting) return
+
+    const timer = window.setInterval(() => {
+      setActiveSlide((currentSlide) => (currentSlide + 1) % 2)
+    }, 7000)
+
+    return () => window.clearInterval(timer)
+  }, [autoPlayPaused, isInteracting])
+
+  useEffect(() => {
+    if (location.hash !== '#our-locations') return
+
+    const reducedMotion =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById('our-locations')?.scrollIntoView({
+        behavior: reducedMotion ? 'auto' : 'smooth',
+        block: 'start',
+      })
+    })
+
+    return () => window.cancelAnimationFrame(frame)
+  }, [location.hash])
 
   useEffect(() => {
     const section = purposeRef.current
@@ -553,44 +623,186 @@ function Home() {
     return () => observer.disconnect()
   }, [])
 
+  const changeSlide = (nextSlide: number) => {
+    setActiveSlide((nextSlide + 2) % 2)
+    setAutoPlayPaused(true)
+    setIsInteracting(false)
+  }
+
+  const handleTouchStart = (event: React.TouchEvent<HTMLElement>) => {
+    touchStartX.current = event.changedTouches[0]?.clientX ?? null
+    setIsInteracting(true)
+  }
+
+  const handleTouchEnd = (event: React.TouchEvent<HTMLElement>) => {
+    const startX = touchStartX.current
+    const endX = event.changedTouches[0]?.clientX
+    touchStartX.current = null
+    setIsInteracting(false)
+
+    if (startX === null || endX === undefined || Math.abs(endX - startX) < 55) {
+      return
+    }
+
+    changeSlide(activeSlide + (endX < startX ? 1 : -1))
+  }
+
   return (
     <div className="home-page">
-      <section className="home-hero" aria-label="Ory Path Labs">
+      <section
+        className="home-hero"
+        aria-label="Featured information"
+        aria-roledescription="carousel"
+        onPointerEnter={() => setIsInteracting(true)}
+        onPointerLeave={() => setIsInteracting(false)}
+        onFocus={() => setIsInteracting(true)}
+        onBlur={(event) => {
+          if (!(event.relatedTarget instanceof Node) || !event.currentTarget.contains(event.relatedTarget)) {
+            setIsInteracting(false)
+          }
+        }}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+      >
         <div className="home-header">
-          <Header />
+          <Header overHero />
         </div>
 
-        <div className={`home-hero-track${videoComplete ? ' is-banner-visible' : ''}`}>
-          <div className="home-hero-panel home-video-panel">
-            <video
-              autoPlay
-              muted
-              playsInline
-              preload="auto"
-              src={heroVideo}
-              aria-hidden="true"
-              onEnded={() => setVideoComplete(true)}
-              onError={() => setVideoComplete(true)}
-            />
+        <div className="home-hero-stage">
+          <div
+            className="home-hero-slide"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="1 of 2: Introduction to Ory Path Labs"
+            hidden={activeSlide !== 0}
+          >
+            <div className="home-hero-copy">
+              <p className="home-hero-eyebrow">Reliable diagnostics. Personal care.</p>
+              <h1>Better Health Starts With Clear Answers.</h1>
+              <p className="home-hero-description">
+                Trusted diagnostic services, thoughtfully curated health packages
+                and care for the people who matter most.
+              </p>
+              <div className="home-hero-actions">
+                <Link className="home-hero-primary" to="/tests-packages#health-packages">
+                  Explore Tests &amp; Packages
+                  <ArrowRight size={18} aria-hidden="true" />
+                </Link>
+                <Link className="home-hero-secondary" to="/#our-locations">
+                  Find a Lab
+                </Link>
+              </div>
+            </div>
+            <div className="home-hero-visual">
+              <img
+                src={purposeBanner}
+                alt="Illustration of laboratory professionals and a patient"
+                fetchPriority="high"
+              />
+              <span className="hero-visual-caption">Diagnostics, with care at every step.</span>
+            </div>
           </div>
-          <div className="home-hero-panel home-banner-panel" aria-hidden={!videoComplete}>
-            <img src={heroBanner} alt="Ory Path Labs premium membership banner" />
+
+          <div
+            className="home-hero-slide membership-hero-slide"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="2 of 2: Premium Membership"
+            hidden={activeSlide !== 1}
+          >
+            <div className="home-hero-copy">
+              <p className="home-hero-eyebrow">Ory Path Labs Premium Membership</p>
+              <h2>More value in care, for you and your family.</h2>
+              <p className="home-hero-description">
+                Enjoy 30–50% discounts on diagnostic tests and special discounts
+                on doctor&apos;s consultation fees.
+              </p>
+              <dl className="membership-hero-details">
+                <div><dt>Membership fee</dt><dd>₹100/-</dd></div>
+                <div><dt>Validity</dt><dd>1 year</dd></div>
+                <div><dt>Family coverage</dt><dd>Up to 5 members</dd></div>
+              </dl>
+              <div className="home-hero-actions">
+                <Link className="home-hero-primary" to="/contact#contact-location">
+                  Get Your Membership
+                  <ArrowRight size={18} aria-hidden="true" />
+                </Link>
+                <Link className="home-hero-secondary" to="/tests-packages#premium-membership">
+                  See Membership Benefits
+                </Link>
+              </div>
+            </div>
+            <div className="home-hero-visual membership-hero-visual">
+              <img
+                src={heroBanner}
+                alt="Ory Path Labs Premium Membership artwork with discounts on tests, doctor fees, family coverage and the membership fee"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          <div className="home-hero-controls">
+            <button
+              className="hero-arrow"
+              type="button"
+              aria-label="Show previous slide"
+              onClick={() => changeSlide(activeSlide - 1)}
+            >
+              <ArrowLeft size={18} aria-hidden="true" />
+            </button>
+            <div className="hero-pagination" role="group" aria-label="Choose a slide">
+              {[0, 1].map((slide) => (
+                <button
+                  key={slide}
+                  type="button"
+                  className={activeSlide === slide ? 'is-active' : ''}
+                  aria-label={`Show slide ${slide + 1}`}
+                  aria-pressed={activeSlide === slide}
+                  onClick={() => changeSlide(slide)}
+                />
+              ))}
+            </div>
+            <button
+              className="hero-arrow"
+              type="button"
+              aria-label="Show next slide"
+              onClick={() => changeSlide(activeSlide + 1)}
+            >
+              <ArrowRight size={18} aria-hidden="true" />
+            </button>
+            <button
+              className="hero-playback"
+              type="button"
+              aria-label={autoPlayPaused ? 'Play automatic slides' : 'Pause automatic slides'}
+              aria-pressed={!autoPlayPaused}
+              onClick={() => {
+                setAutoPlayPaused(!autoPlayPaused)
+                setIsInteracting(false)
+              }}
+            >
+              {autoPlayPaused
+                ? <Play size={15} aria-hidden="true" />
+                : <Pause size={15} aria-hidden="true" />}
+              <span>{autoPlayPaused ? 'Play' : 'Pause'}</span>
+            </button>
           </div>
         </div>
       </section>
 
+      <LocationPreview />
+
       <section
         ref={purposeRef}
-        className={`home-purpose${purposeVisible ? ' is-visible' : ''}${videoComplete ? ' follows-banner' : ''}`}
+        className={`home-purpose${purposeVisible ? ' is-visible' : ''}`}
         aria-labelledby="home-purpose-heading"
       >
         <div className="home-purpose-inner">
           <div className="home-purpose-copy">
             <span className="home-purpose-eyebrow">Our Purpose</span>
-            <h1 id="home-purpose-heading">
+            <h2 id="home-purpose-heading">
               Better Healthcare Begins With{' '}
               <span>Better Awareness.</span>
-            </h1>
+            </h2>
             <p>
               At OryLabs, we believe quality healthcare should be accessible,
               reliable and rewarding. With over 18 years of experience, we aim
@@ -619,6 +831,7 @@ function Home() {
       <WellnessPackagesShowcase />
       <FrequentlyAskedQuestions />
       <FinalCallToAction />
+      <LocationDirectory />
 
       <div className="home-footer">
         <Footer />
